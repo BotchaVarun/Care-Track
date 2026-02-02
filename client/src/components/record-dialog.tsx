@@ -21,7 +21,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Plus, Loader2 } from "lucide-react";
+import { Plus, Loader2, Upload, X } from "lucide-react";
+import { storage } from "@/lib/firebase";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { nanoid } from "nanoid";
 
 interface RecordDialogProps {
   mode?: "create" | "edit";
@@ -32,7 +35,10 @@ interface RecordDialogProps {
 export function RecordDialog({ mode = "create", initialData, trigger }: RecordDialogProps) {
   const [open, setOpen] = useState(false);
   const { addRecord, updateRecord } = useRecords();
+  const { addRecord, updateRecord } = useRecords();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(initialData?.imageUrl || null);
 
   const form = useForm<MedicalRecord>({
     resolver: zodResolver(medicalRecordSchema),
@@ -43,19 +49,49 @@ export function RecordDialog({ mode = "create", initialData, trigger }: RecordDi
       diagnosis: "",
       prescription: "",
       notes: "",
+      imageUrl: "",
     },
   });
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+    }
+  };
+
+  const removeImage = () => {
+    setImageFile(null);
+    setPreviewUrl(null);
+    form.setValue("imageUrl", "");
+  };
 
   const onSubmit = async (data: MedicalRecord) => {
     setIsSubmitting(true);
     try {
+      let imageUrl = data.imageUrl;
+
+      if (imageFile) {
+        const storageRef = ref(storage, `medical-records/${nanoid()}-${imageFile.name}`);
+        const snapshot = await uploadBytes(storageRef, imageFile);
+        imageUrl = await getDownloadURL(snapshot.ref);
+      }
+
+      const recordData = { ...data, imageUrl };
+
       if (mode === "edit" && initialData) {
-        await updateRecord(initialData.id, data);
+        await updateRecord(initialData.id, recordData);
       } else {
-        await addRecord(data);
+        await addRecord(recordData);
       }
       setOpen(false);
       form.reset();
+      setImageFile(null);
+      setPreviewUrl(null);
+    } catch (error) {
+      console.error("Error saving record:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -143,10 +179,10 @@ export function RecordDialog({ mode = "create", initialData, trigger }: RecordDi
                 <FormItem>
                   <FormLabel>Prescription</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Paracetamol 500mg - 3 times a day" 
+                    <Textarea
+                      placeholder="Paracetamol 500mg - 3 times a day"
                       className="min-h-[80px]"
-                      {...field} 
+                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
@@ -161,16 +197,57 @@ export function RecordDialog({ mode = "create", initialData, trigger }: RecordDi
                 <FormItem>
                   <FormLabel>Notes (Optional)</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Additional details..." 
+                    <Textarea
+                      placeholder="Additional details..."
                       className="resize-none"
-                      {...field} 
+                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
+
+            <div className="space-y-2">
+              <FormLabel>Medical Document / Image (Optional)</FormLabel>
+              <div className="flex items-center gap-4">
+                {previewUrl ? (
+                  <div className="relative w-full h-40 bg-slate-50 border rounded-lg overflow-hidden group">
+                    <img
+                      src={previewUrl}
+                      alt="Preview"
+                      className="w-full h-full object-contain"
+                    />
+                    <button
+                      type="button"
+                      onClick={removeImage}
+                      className="absolute top-2 right-2 p-1 bg-white/80 rounded-full hover:bg-white text-red-500 transition-colors"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="w-full">
+                    <label
+                      htmlFor="image-upload"
+                      className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors"
+                    >
+                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                        <Upload className="w-8 h-8 mb-2 text-slate-400" />
+                        <p className="text-sm text-slate-500">Click to upload image</p>
+                      </div>
+                      <input
+                        id="image-upload"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={handleFileChange}
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+            </div>
 
             <div className="flex justify-end gap-3 pt-4">
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>

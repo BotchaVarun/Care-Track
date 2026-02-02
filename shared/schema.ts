@@ -19,6 +19,7 @@ export const medicalRecordSchema = z.object({
   hospital: z.string().min(1, "Hospital/Clinic is required"),
   diagnosis: z.string().min(1, "Diagnosis is required"),
   prescription: z.string().min(1, "Prescription is required"),
+  imageUrl: z.string().optional(),
   notes: z.string().optional(),
 });
 
