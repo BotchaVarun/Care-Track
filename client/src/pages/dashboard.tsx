@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { RecordDialog } from "@/components/record-dialog";
+import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 
@@ -100,7 +101,14 @@ export default function Dashboard() {
             <FileText className="h-6 w-6 text-blue-500" />
             Medical History
           </h2>
-          <RecordDialog />
+          <div className="flex gap-4">
+            <Link href="/eye-screening">
+              <Button variant="outline" className="border-blue-200 text-blue-600 hover:bg-blue-50">
+                <Eye className="mr-2 h-4 w-4" /> AI Eye Screening
+              </Button>
+            </Link>
+            <RecordDialog />
+          </div>
         </div>
 
         {recordsLoading ? (

@@ -9,6 +9,7 @@ import Home from "@/pages/home";
 import Signup from "@/pages/signup";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
+import EyeScreening from "@/pages/eye-screening";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
         <Route path="/signup" component={Signup} />
         <Route path="/login" component={Login} />
         <Route path="/dashboard" component={Dashboard} />
+        <Route path="/eye-screening" component={EyeScreening} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

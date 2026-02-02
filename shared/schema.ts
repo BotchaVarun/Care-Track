@@ -22,5 +22,13 @@ export const medicalRecordSchema = z.object({
   notes: z.string().optional(),
 });
 
+export const eyeScreeningSchema = z.object({
+  imageUrl: z.string().min(1, "Image is required"),
+  status: z.enum(["pending", "analyzing", "completed", "failed"]),
+  report: z.string().optional(),
+  createdAt: z.string(),
+});
+
 export type Patient = z.infer<typeof patientSchema>;
 export type MedicalRecord = z.infer<typeof medicalRecordSchema>;
+export type EyeScreening = z.infer<typeof eyeScreeningSchema>;
