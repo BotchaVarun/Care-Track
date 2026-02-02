@@ -3,13 +3,13 @@ import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "wouter";
 import { useRecords } from "@/hooks/use-records";
 import { format, differenceInYears } from "date-fns";
-import { 
-  User, 
-  Calendar, 
-  MapPin, 
-  Phone, 
-  FileText, 
-  Pill, 
+import {
+  User,
+  Calendar,
+  MapPin,
+  Phone,
+  FileText,
+  Pill,
   MoreVertical,
   Edit2,
   Trash2,
@@ -76,7 +76,7 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-blue-50">
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 opacity-70" />
@@ -156,16 +156,16 @@ export default function Dashboard() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <RecordDialog 
-                        mode="edit" 
+                      <RecordDialog
+                        mode="edit"
                         initialData={record}
                         trigger={
                           <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer">
                             <Edit2 className="mr-2 h-4 w-4" /> Edit
                           </DropdownMenuItem>
-                        } 
+                        }
                       />
-                      <DropdownMenuItem 
+                      <DropdownMenuItem
                         className="text-red-600 focus:text-red-600 cursor-pointer"
                         onClick={() => deleteRecord(record.id)}
                       >
@@ -178,7 +178,7 @@ export default function Dashboard() {
                   <div className="text-sm text-slate-600">
                     <span className="font-medium text-slate-900">Doctor:</span> {record.doctor}
                   </div>
-                  
+
                   <div className="bg-blue-50/50 p-3 rounded-lg space-y-1">
                     <div className="flex items-center gap-2 text-blue-700 font-medium text-sm">
                       <Pill className="h-4 w-4" /> Prescription
@@ -189,6 +189,19 @@ export default function Dashboard() {
                   {record.notes && (
                     <div className="text-sm text-slate-500 border-t pt-3 mt-2">
                       <span className="font-medium text-slate-700">Notes:</span> {record.notes}
+                    </div>
+                  )}
+
+                  {record.imageUrl && (
+                    <div className="pt-2">
+                      <a
+                        href={record.imageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                      >
+                        <FileText className="h-4 w-4" /> View Attached Document
+                      </a>
                     </div>
                   )}
                 </CardContent>

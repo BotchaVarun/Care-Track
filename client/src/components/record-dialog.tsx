@@ -35,7 +35,6 @@ interface RecordDialogProps {
 export function RecordDialog({ mode = "create", initialData, trigger }: RecordDialogProps) {
   const [open, setOpen] = useState(false);
   const { addRecord, updateRecord } = useRecords();
-  const { addRecord, updateRecord } = useRecords();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(initialData?.imageUrl || null);
