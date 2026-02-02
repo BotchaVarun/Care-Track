@@ -1,0 +1,208 @@
+Build a full-stack Patient Record Management Web Application with authentication and Firebase backend.
+
+🎯 Project Goal
+
+Create a secure medical patient record system where users can sign up, log in, and manage their medical information. Each user should automatically receive a unique Patient ID after login.
+
+🖥️ FRONTEND REQUIREMENTS
+1️⃣ Pages Needed
+✅ Landing Page
+
+Website name: CareTrack – Patient Record System
+
+Buttons:
+
+Login
+
+Sign Up
+
+Short description: “Securely manage and access your medical records anytime.”
+
+🔐 Signup Page
+
+Fields:
+
+Full Name
+
+Email
+
+Password
+
+Confirm Password
+
+Phone Number
+
+Date of Birth
+
+Gender (Dropdown)
+
+Address
+
+Features:
+
+Validate email format
+
+Password must be at least 6 characters
+
+Show error messages
+
+On successful signup → Save user data in Firebase Database
+
+Redirect to Dashboard
+
+🔑 Login Page
+
+Fields:
+
+Email
+
+Password
+
+Features:
+
+Firebase Authentication login
+
+Show error for wrong credentials
+
+After login → Generate / fetch unique Patient ID
+
+Redirect to Dashboard
+
+🧠 UNIQUE PATIENT ID LOGIC
+
+When user logs in first time:
+
+System generates ID like:
+PAT-XXXXXX (Example: PAT-839201)
+
+Store this ID in Firebase under the user's profile
+
+This ID should never change
+
+Display Patient ID on dashboard top
+
+🏠 DASHBOARD (After Login)
+
+Show:
+
+👤 Patient Profile Card
+
+Full Name
+
+Patient ID
+
+Age (auto-calculated from DOB)
+
+Phone
+
+Email
+
+Address
+
+📋 Medical Records Section
+
+User can:
+
+➕ Add Medical Record
+
+Form Fields:
+
+Date of Visit
+
+Doctor Name
+
+Hospital/Clinic
+
+Diagnosis
+
+Prescription
+
+Notes
+
+📂 View Records
+
+Display as list/cards
+
+Show most recent first
+
+✏️ Edit Records
+🗑️ Delete Records
+🔒 Logout Button
+☁️ BACKEND — FIREBASE SETUP
+
+Use:
+
+🔑 Firebase Authentication
+
+Email/Password login
+
+Session persistence
+
+🗄️ Firebase Firestore Database Structure
+patients (collection)
+   └── userUID (document)
+         ├── patientId: "PAT-839201"
+         ├── fullName
+         ├── email
+         ├── phone
+         ├── dob
+         ├── gender
+         ├── address
+         ├── createdAt
+
+         └── medicalRecords (subcollection)
+                └── recordId
+                      ├── date
+                      ├── doctor
+                      ├── hospital
+                      ├── diagnosis
+                      ├── prescription
+                      ├── notes
+
+🔐 FIREBASE SECURITY RULES
+
+Only logged-in users can read/write
+
+Users can access only their own records
+
+🎨 UI/UX DESIGN
+
+Clean hospital-style design
+
+Light colors (white + blue)
+
+Responsive for mobile & desktop
+
+Cards for medical records
+
+Icons for edit/delete
+
+⚙️ TECH STACK
+
+Frontend: HTML, CSS, JavaScript (or React if preferred)
+
+Backend: Firebase Auth + Firestore
+
+Use Firebase SDK
+
+✨ EXTRA FEATURES (Optional but recommended)
+
+Search medical records
+
+Download record as PDF
+
+Dark mode toggle
+
+Profile edit option
+
+🧾 FINAL OUTPUT SHOULD INCLUDE
+
+Fully functional login/signup
+
+Firebase integration
+
+Auto patient ID generation
+
+CRUD operations for medical records
+
+Secure database rules
